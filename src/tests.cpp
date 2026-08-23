@@ -20,3 +20,20 @@ void test_is_even(std::istream& is,std::ostream& os) {
 	else
 		os<<"NOT EVEN";
 }
+
+long long fib(int n) {
+    if (n <= 1) return n;
+    long long a = 0, b = 1;
+    for (int i = 0; i < n; ++i) {
+        long long temp = a;
+        a = b;
+        b = temp + b;
+    }
+    return a;
+}
+
+void test_fibonacci(std::istream& is, std::ostream& os) {
+    int n;
+    is >> n;
+    os << fib(n);
+}
